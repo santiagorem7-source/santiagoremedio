@@ -4,8 +4,8 @@
     { "source": "/skool/", "destination": "https://www.skool.com/cardinal-6821/about", "permanent": false },
     { "source": "/school", "destination": "https://www.skool.com/cardinal-6821/about", "permanent": false },
     { "source": "/school/", "destination": "https://www.skool.com/cardinal-6821/about", "permanent": false },
-    { "source": "/youtube", "destination": "https://yt.openinapp.co/emx4y", "permanent": false },
-    { "source": "/youtube/", "destination": "https://yt.openinapp.co/emx4y", "permanent": false }
+    { "source": "/youtube", "destination": "https://yt.openinapp.co/33g3b", "permanent": false },
+    { "source": "/youtube/", "destination": "https://yt.openinapp.co/33g3b", "permanent": false }
   ],
   "rewrites": [
     { "source": "/api/sync", "destination": "/api/sync" },
