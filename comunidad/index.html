@@ -26,6 +26,8 @@ var CONFIG = {
   // Mismo Apps Script que la planilla "Leads Masterclass" (columnas Fecha / Email / WhatsApp / Origen / URL).
   // Las respuestas del formulario van todas juntas en la columna Origen, empezando con "comunidad".
   webhookUrl: "https://script.google.com/macros/s/AKfycbyPwpSiizF6S37QYn69LuG-luGTpX9TYDhQ5G8bQ75AI5T3jzoCZYGyv_cu3tI7IaS4/exec",
+  // Guarda la solicitud en Supabase (tabla leads) y te manda un mail en el momento. Función: aviso-solicitud.
+  avisoUrl: "https://kvlwpgqihnfsxxjhsvuj.supabase.co/functions/v1/aviso-solicitud",
   curso: "https://youtu.be/RosZ548PGLE",
   skool: "https://www.skool.com/cardinal-6821/about"
 };
@@ -228,8 +230,15 @@ footer{margin-top:52px;font-size:15px;color:var(--mute)}
     var datos = { ig: '@' + usuario($('ig').value), vende: corto($('vende').value), freno: corto($('freno').value) };
     btn.disabled = true; btn.textContent = 'Enviando';
 
-    // text/plain + no-cors: compatible con Google Apps Script. Si falla la red, avisa y no pierde lo escrito.
-    fetch(CONFIG.webhookUrl, {
+    // Las dos llamadas van en text/plain + no-cors: el navegador solo sabe si salieron, no qué contestaron.
+    // Si al menos una sale, la solicitud llegó. Si fallan las dos, avisa y no pierde lo escrito.
+    var aviso = fetch(CONFIG.avisoUrl, {
+      method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ nombre: nombre, email: $('email').value.trim(), wa: $('wa').value.trim(), ig: datos.ig, vende: datos.vende, factura: f, freno: datos.freno })
+    });
+    aviso.catch(function(){});
+    var planilla = fetch(CONFIG.webhookUrl, {
       method: 'POST', mode: 'no-cors', keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
@@ -239,7 +248,8 @@ footer{margin-top:52px;font-size:15px;color:var(--mute)}
         url: location.href,
         ts: new Date().toISOString()
       })
-    }).then(function(){
+    });
+    planilla.catch(function(){ return aviso; }).then(function(){
       if (window.fbq) fbq('track', 'Lead');
       if (window.gtag) gtag('event', 'generate_lead');
       terminar(nombre, f);
