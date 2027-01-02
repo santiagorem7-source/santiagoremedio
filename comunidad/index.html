@@ -203,6 +203,11 @@ footer{margin-top:52px;font-size:15px;color:var(--mute)}
   });
   form.addEventListener('change', function(e){ if (e.target.name === 'factura') revisar('factura'); });
 
+  // De dónde vino: el ?de= del link (ej: /comunidad?de=yt-curso) o, si no hay, el sitio anterior.
+  var de = (new URLSearchParams(location.search).get('de') || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 60);
+  if (!de){ try { de = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch(e){} }
+  de = de || 'directo';
+
   function corto(v){ return v.trim().replace(/\s+/g, ' ').replace(/\|/g, '/').slice(0, 400); }
 
   function terminar(nombre, f){
@@ -235,7 +240,7 @@ footer{margin-top:52px;font-size:15px;color:var(--mute)}
     var aviso = fetch(CONFIG.avisoUrl, {
       method: 'POST', mode: 'no-cors', keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ nombre: nombre, email: $('email').value.trim(), wa: $('wa').value.trim(), ig: datos.ig, vende: datos.vende, factura: f, freno: datos.freno })
+      body: JSON.stringify({ nombre: nombre, email: $('email').value.trim(), wa: $('wa').value.trim(), ig: datos.ig, vende: datos.vende, factura: f, freno: datos.freno, de: de })
     });
     aviso.catch(function(){});
     var planilla = fetch(CONFIG.webhookUrl, {
@@ -244,7 +249,7 @@ footer{margin-top:52px;font-size:15px;color:var(--mute)}
       body: JSON.stringify({
         email: $('email').value.trim(),
         phone: $('wa').value.trim(),
-        source: ['comunidad', nombre, datos.ig, 'factura: ' + f, 'vende: ' + datos.vende, 'freno: ' + datos.freno].join(' | '),
+        source: ['comunidad', nombre, datos.ig, 'factura: ' + f, 'vende: ' + datos.vende, 'freno: ' + datos.freno, 'de: ' + de].join(' | '),
         url: location.href,
         ts: new Date().toISOString()
       })
