@@ -4,22 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- VISTA PREVIA DE LINKS (WhatsApp, Instagram, Google)
-     Los robots que arman esas vistas previas no corren el script de la página: nada de lo que está acá cambia solo el 1/12.
-     Por eso la descripción y los textos de og: no dicen precio. El precio está solo en la imagen (og.jpg: "Hasta el 30/11 · después $39").
-     Instagram y Facebook guardan la imagen según su dirección: si la reemplazás, cambiá también la dirección (por eso el ?v=3).
-     PENDIENTE PARA EL 1/12/2026 (fin del Black Friday), en un solo deploy:
-       1. og:image: cambiar assets/og.jpg?v=3 por assets/og-39.jpg (ya está hecha, con la tipografía nueva: dice $39/mes, sin Black Friday).
-       2. Título de la pestaña (la línea de abajo): cambiarlo a "Cardinal · Santiago Remedio — $39/mes" (en el navegador ya cambia solo; esto es para los robots).
-       3. Pegar https://santiagoremedio.com/ en https://developers.facebook.com/tools/debug/ y tocar "Scrape Again",
-          para que Instagram y Facebook dejen de mostrar la vista previa vieja. -->
-<title>Cardinal · Santiago Remedio — Black Friday $29/mes</title>
+     Los robots que arman esas vistas previas no corren el script de la página: el título y la imagen de acá se cambian a mano.
+     El precio aparece en el título y en la imagen (og-39.jpg). Si cambia el precio, hay que cambiar los dos.
+     Instagram y Facebook guardan la vista previa: después de un cambio, pegar https://santiagoremedio.com/ en
+     https://developers.facebook.com/tools/debug/ y tocar "Scrape Again". -->
+<title>Cardinal · Santiago Remedio — $39/mes</title>
 <meta name="description" content="Hacé contenido en masa con IA y traé audiencia todos los días, aunque nunca hayas editado un video. Cursos + comunidad en Skool, por Santiago Remedio.">
 <link rel="canonical" href="https://santiagoremedio.com/">
 <meta property="og:url" content="https://santiagoremedio.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cardinal — Hacé contenido en masa con IA">
 <meta property="og:description" content="Cursos + comunidad en Skool, por Santiago Remedio. Traé audiencia todos los días, aunque nunca hayas editado un video.">
-<meta property="og:image" content="https://santiagoremedio.com/assets/og.jpg?v=3">
+<meta property="og:image" content="https://santiagoremedio.com/assets/og-39.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -1004,7 +1000,7 @@ main,.foot,.promo{transition:filter .3s}
   /* ===== CONFIG: cambiá acá el link y la fecha ===== */
   const JOIN_URL = "https://www.skool.com/cardinal-6821/about";
   const DEADLINE = new Date("2026-12-01T00:00:00-03:00"); // fin de la oferta (hora de Argentina)
-  // ojo: la imagen de vista previa de links (WhatsApp, Instagram) no cambia sola; ver "PENDIENTE PARA EL 1/12" al principio del <head>
+  // ojo: la imagen de vista previa de links (WhatsApp, Instagram) no cambia sola; ver "VISTA PREVIA DE LINKS" al principio del <head>
 
   document.querySelectorAll(".js-join").forEach(a => { a.href = JOIN_URL; a.target = "_blank"; a.rel = "noopener"; });
 
