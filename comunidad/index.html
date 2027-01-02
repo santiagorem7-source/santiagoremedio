@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi comunidad · Santiago Remedio</title>
+<meta name="description" content="Contame en qué estás y veo si encajás. Leo cada solicitud yo.">
+<link rel="canonical" href="https://santiagoremedio.com/comunidad">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://santiagoremedio.com/comunidad">
+<meta property="og:title" content="Mi comunidad, por Santiago Remedio">
+<meta property="og:description" content="Contame en qué estás y veo si encajás. Leo cada solicitud yo.">
+<meta property="og:image" content="https://santiagoremedio.com/comunidad/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0f1f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- CONFIGURACIÓN: editá solo esto -->
+<script>
+var CONFIG = {
+  // Mismo Apps Script que la planilla "Leads Masterclass" (columnas Fecha / Email / WhatsApp / Origen / URL).
+  // Las respuestas del formulario van todas juntas en la columna Origen, empezando con "comunidad".
+  webhookUrl: "https://script.google.com/macros/s/AKfycbyPwpSiizF6S37QYn69LuG-luGTpX9TYDhQ5G8bQ75AI5T3jzoCZYGyv_cu3tI7IaS4/exec",
+  curso: "https://youtu.be/RosZ548PGLE",
+  skool: "https://www.skool.com/cardinal-6821/about"
+};
+</script>
+
+<style>
+:root{--bg:#0b0f1f;--ink:#f1f3fb;--soft:#c3cae0;--mute:#929bb8;--line:#343d5c;--sky:#9cc2ff;--blue:#2f62f0;--err:#ff9aa8}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:400 17px/1.5 "Geist",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;width:100%}
+h1,h2{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+p,li{text-wrap:pretty}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+
+.foto{position:relative;height:min(46vh,380px);overflow:hidden}
+.foto img{height:100%;object-fit:cover;object-position:50% 22%}
+.firma{position:absolute;left:20px;top:18px;font-size:15px;font-weight:500;text-decoration:none}
+.col{padding:30px 20px 56px;max-width:620px;margin-inline:auto}
+h1{font-size:35px;line-height:1.08}
+.sub{margin-top:14px;font-size:18px;color:var(--soft)}
+.miro{margin-top:34px}
+.miro h2,.form h2{font-size:21px;line-height:1.25}
+.miro ul{list-style:none;margin-top:12px}
+.miro li{padding:13px 0;border-top:1px solid var(--line);color:var(--soft)}
+.miro li b{color:var(--ink);font-weight:600}
+.aviso{margin-top:6px;padding-top:15px;border-top:1px solid var(--line);color:var(--mute);font-size:16px}
+
+.form{margin-top:44px}
+.campo{margin-top:26px}
+.campo>label,legend{display:block;font-weight:500;line-height:1.35}
+.campo small{display:block;margin-top:2px;font-size:15px;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],textarea{display:block;width:100%;margin-top:6px;padding:10px 0;font:inherit;font-size:18px;color:var(--ink);background:none;border:0;border-bottom:1px solid #5b6688;border-radius:0;outline:0;transition:border-color .15s}
+textarea{min-height:84px;resize:vertical;line-height:1.45}
+input::placeholder,textarea::placeholder{color:#7a84a3;opacity:1}
+:is(input[type=text],input[type=email],input[type=tel],textarea):focus{border-color:var(--sky);box-shadow:0 1px 0 var(--sky)}
+[aria-invalid=true]{border-color:var(--err)!important}
+fieldset{border:0}
+.ops{display:grid;gap:8px;margin-top:12px}
+.op{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.op:hover{border-color:#5b6688}
+.op input{width:18px;height:18px;flex:none;accent-color:var(--sky)}
+.op:has(:checked){border-color:var(--sky);background:#131a33}
+.op:has(:focus-visible){outline:2px solid var(--sky);outline-offset:2px}
+.op input:focus-visible{outline:0}
+.err{display:none;margin-top:8px;font-size:15px;color:var(--err)}
+.err.ver{display:block}
+.btn{display:block;width:100%;min-height:56px;margin-top:34px;padding:0 24px;font:600 17px/1 "Geist",system-ui,sans-serif;color:#fff;background:var(--blue);border:0;border-radius:8px;cursor:pointer;transition:background-color .15s}
+.btn:hover{background:#3d70ff}
+.btn:disabled{opacity:.6;cursor:default}
+.fin{margin-top:14px;font-size:15px;color:var(--mute)}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.listo h1{outline:0}
+.listo p{margin-top:16px;color:var(--soft);font-size:18px}
+.links{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-weight:500;text-decoration:none}
+.links a:hover{color:var(--sky)}
+.links span{white-space:nowrap;color:var(--mute);font-weight:400;text-align:right}
+footer{margin-top:52px;font-size:15px;color:var(--mute)}
+
+@media (min-width:960px){
+  .pag{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+  .foto{position:sticky;top:0;height:100vh;height:100dvh}
+  .foto img{object-position:50% 50%}
+  .firma{left:36px;top:32px;font-size:16px}
+  .col{width:100%;max-width:640px;margin:0;padding:84px 40px 72px 64px}
+  h1{font-size:50px;line-height:1.04}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pag">
+  <div class="foto">
+    <img src="/assets/santi.webp" alt="Santiago Remedio" width="900" height="900" fetchpriority="high">
+    <a class="firma" href="/">Santiago Remedio</a>
+  </div>
+
+  <main class="col">
+    <div id="solicitud">
+      <h1>Contame en qué estás y veo si encajás.</h1>
+      <p class="sub">Mi comunidad es para gente que usa la IA para hacer contenido y traer clientes. Leo cada solicitud yo y decido con quién trabajo.</p>
+
+      <section class="miro">
+        <h2>Qué miro</h2>
+        <ul>
+          <li><b>Que tengas algo para vender.</b> Un servicio, una mentoría, un producto.</li>
+          <li><b>Que pongas la cara.</b> La IA edita. Grabar, grabás vos.</li>
+          <li><b>Que lo vayas a usar.</b> Prefiero poca gente que lo aplique.</li>
+        </ul>
+        <p class="aviso">Completar esto no te asegura un lugar. Tampoco te compromete a nada.</p>
+      </section>
+
+      <form class="form" id="form" novalidate>
+        <h2>Tu solicitud</h2>
+
+        <div class="dos">
+          <div class="campo"><label for="nombre">Nombre</label><input type="text" id="nombre" autocomplete="name" aria-describedby="e-nombre"><p class="err" id="e-nombre">Poné tu nombre.</p></div>
+          <div class="campo"><label for="ig">Instagram</label><input type="text" id="ig" placeholder="@usuario" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="e-ig"><p class="err" id="e-ig">Poné tu usuario de Instagram.</p></div>
+          <div class="campo"><label for="email">Mail</label><input type="email" id="email" autocomplete="email" inputmode="email" aria-describedby="e-email"><p class="err" id="e-email">Revisá el mail, algo no está bien.</p></div>
+          <div class="campo"><label for="wa">WhatsApp</label><input type="tel" id="wa" placeholder="+598 99 123 456" autocomplete="tel" aria-describedby="e-wa"><p class="err" id="e-wa">Poné el número con el código de tu país.</p></div>
+        </div>
+
+        <div class="campo"><label for="vende">Qué vendés?</label><input type="text" id="vende" placeholder="Ej: mentoría de nutrición para mujeres" aria-describedby="e-vende"><p class="err" id="e-vende">Contame qué vendés, o qué te gustaría vender.</p></div>
+
+        <fieldset class="campo" aria-describedby="e-factura">
+          <legend>Cuánto facturás por mes?</legend>
+          <small>En dólares, más o menos.</small>
+          <div class="ops">
+            <label class="op"><input type="radio" name="factura" value="Todavía no vendo">Todavía no vendo</label>
+            <label class="op"><input type="radio" name="factura" value="Menos de 5k">Menos de 5.000</label>
+            <label class="op"><input type="radio" name="factura" value="Entre 5k y 20k">Entre 5.000 y 20.000</label>
+            <label class="op"><input type="radio" name="factura" value="Más de 20k">Más de 20.000</label>
+          </div>
+          <p class="err" id="e-factura">Elegí una opción.</p>
+        </fieldset>
+
+        <div class="campo"><label for="freno">Qué te frena hoy para publicar más seguido?</label><textarea id="freno" rows="3" aria-describedby="e-freno"></textarea><p class="err" id="e-freno">Contame aunque sea en una línea. Es lo primero que leo.</p></div>
+
+        <div class="trampa" aria-hidden="true"><label>No completar<input type="text" id="web" tabindex="-1" autocomplete="off"></label></div>
+
+        <button class="btn" id="btn" type="submit">Enviar solicitud</button>
+        <p class="err" id="e-envio" role="alert">No se pudo enviar. Fijate la conexión y probá de nuevo, lo que escribiste sigue acá.</p>
+        <p class="fin">Uso estos datos para leer tu solicitud y escribirte. También puedo mandarte mails con contenido, y te das de baja cuando quieras.</p>
+      </form>
+    </div>
+
+    <div class="listo" id="listo" hidden>
+      <h1 id="listo-t" tabindex="-1">Me llegó.</h1>
+      <p id="listo-p"></p>
+      <ul class="links">
+        <li><a id="l-curso" target="_blank" rel="noopener">Curso de Claude para Instagram <span>Gratis, 40 min</span></a></li>
+        <li id="li-skool" hidden><a id="l-skool" target="_blank" rel="noopener">Comunidad en Skool <span>Para arrancar</span></a></li>
+      </ul>
+    </div>
+
+    <footer>© 2027 Santiago Remedio</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $('form'), btn = $('btn');
+  $('l-curso').href = CONFIG.curso;
+  $('l-skool').href = CONFIG.skool;
+
+  function factura(){ var r = form.querySelector('input[name=factura]:checked'); return r ? r.value : ''; }
+  function usuario(v){ return v.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[\/?].*$/, '').replace(/^@+/, ''); }
+  var reglas = {
+    nombre: function(){ return $('nombre').value.trim().length > 1; },
+    ig: function(){ return /^[a-z0-9._]{1,30}$/i.test(usuario($('ig').value)); },
+    email: function(){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()); },
+    wa: function(){ return $('wa').value.replace(/\D/g, '').length >= 9; },
+    vende: function(){ return $('vende').value.trim().length > 2; },
+    factura: function(){ return !!factura(); },
+    freno: function(){ return $('freno').value.trim().length > 2; }
+  };
+  function revisar(k){
+    var ok = reglas[k]();
+    $('e-' + k).classList.toggle('ver', !ok);
+    if ($(k)) $(k).setAttribute('aria-invalid', String(!ok));
+    return ok;
+  }
+  // un error marcado se borra apenas lo corrige
+  Object.keys(reglas).forEach(function(k){
+    var el = $(k);
+    if (el) el.addEventListener('input', function(){ if (el.getAttribute('aria-invalid') === 'true') revisar(k); });
+  });
+  form.addEventListener('change', function(e){ if (e.target.name === 'factura') revisar('factura'); });
+
+  function corto(v){ return v.trim().replace(/\s+/g, ' ').replace(/\|/g, '/').slice(0, 400); }
+
+  function terminar(nombre, f){
+    var empieza = f === 'Todavía no vendo';
+    $('listo-t').textContent = 'Me llegó, ' + nombre.split(/\s+/)[0] + '.';
+    $('listo-p').textContent = empieza
+      ? 'Por ahora trabajo directo con gente que ya está vendiendo. Para empezar, esto es lo que te va a servir.'
+      : 'La voy a leer yo. Si veo que te puedo ayudar, te escribo por WhatsApp. Mientras tanto, acá tenés por dónde empezar.';
+    $('li-skool').hidden = !empieza;
+    $('solicitud').hidden = true;
+    $('listo').hidden = false;
+    window.scrollTo(0, 0);
+    $('listo-t').focus({ preventScroll: true });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    $('e-envio').classList.remove('ver');
+    var mal = Object.keys(reglas).filter(function(k){ return !revisar(k); });
+    if (mal.length){ ($(mal[0]) || form.querySelector('input[name=factura]')).focus(); return; }
+
+    var nombre = corto($('nombre').value), f = factura();
+    if ($('web').value){ terminar(nombre, f); return; }
+
+    var datos = { ig: '@' + usuario($('ig').value), vende: corto($('vende').value), freno: corto($('freno').value) };
+    btn.disabled = true; btn.textContent = 'Enviando';
+
+    // text/plain + no-cors: compatible con Google Apps Script. Si falla la red, avisa y no pierde lo escrito.
+    fetch(CONFIG.webhookUrl, {
+      method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        email: $('email').value.trim(),
+        phone: $('wa').value.trim(),
+        source: ['comunidad', nombre, datos.ig, 'factura: ' + f, 'vende: ' + datos.vende, 'freno: ' + datos.freno].join(' | '),
+        url: location.href,
+        ts: new Date().toISOString()
+      })
+    }).then(function(){
+      if (window.fbq) fbq('track', 'Lead');
+      if (window.gtag) gtag('event', 'generate_lead');
+      terminar(nombre, f);
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = 'Enviar solicitud';
+      $('e-envio').classList.add('ver');
+    });
+  });
+})();
+</script>
+</body>
+</html>
